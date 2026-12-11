@@ -62,7 +62,7 @@ export function update(g, s) {
 
   if (s.talking !== undefined) {
     g.talking = !!s.talking;
-    if (g.talking) g.quietSince = null;
+    if (g.talking) { g.quietSince = null; g.everTalked = true; }
     else if (g.quietSince === null) g.quietSince = s.t;
   }
 
@@ -115,14 +115,14 @@ export function view(g) {
   if (g.phase !== "open") {
     if (g.t < g.minSeconds) waiting.push("time");
     if (g.phase === "guiding" && calmFor < CALM_HOLD_S) waiting.push("breath");
-    if (quietFor < QUIET_HOLD_S) waiting.push(g.talking || quietFor < 5 ? "talking" : "quiet");
+    if (quietFor < QUIET_HOLD_S) waiting.push(g.talking || (g.everTalked && quietFor < 5) ? "talking" : "quiet");
     if (g.phase === "fallback") waiting.push("timer");
   }
   return {
     phase: g.phase, openedBy: g.openedBy,
     t: g.t, guide: guideRate(g),
     rate: g.lastRate, baseline: g.baseline, target: g.target, pulse: g.lastPulse,
-    talking: g.talking || (g.phase !== "open" && g.t > 1 && quietFor < 5),   // a pause between sentences is still a call
+    talking: g.talking || (g.phase !== "open" && g.everTalked && quietFor < 5),   // a pause between sentences is still a call
     calm: Math.min(1, calmFor / CALM_HOLD_S), quiet: Math.min(1, quietFor / QUIET_HOLD_S),
     time: g.minSeconds ? Math.min(1, g.t / g.minSeconds) : 1,
     timer: g.phase === "fallback" ? Math.min(1, g.t / Math.max(FALLBACK_S, g.minSeconds)) : null,

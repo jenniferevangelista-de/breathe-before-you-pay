@@ -68,7 +68,32 @@ export function mountApp({ source, replay = false, sessions = null }) {
     return st.risk.reasons.map((r) => `<li>${t("r_" + r.id)}${r.words ? " <b>" + r.words.map(esc).join(", ") + "</b>" : ""}</li>`).join("");
   }
 
-  async function pause() {
+  function pause() {
+    if (st.consent !== undefined) return startPause();
+    $("#screen").innerHTML = `
+      <section class="card" aria-labelledby="h-consent">
+        <h1 id="h-consent" tabindex="-1">📷 ${t("consent_title")}</h1>
+        <p>${t("consent_body")}</p>
+        <div class="row">
+          <button class="big primary" id="btn-yes">${t("consent_yes")}</button>
+          <button class="big" id="btn-no">${t("consent_no")}</button>
+        </div>
+      </section>`;
+    $("#btn-yes").addEventListener("click", () => { st.consent = true; startPause(); });
+    $("#btn-no").addEventListener("click", () => { st.consent = false; startPause(); });
+    $("#h-consent").focus();
+  }
+
+  // Without the camera, the gate gets only the clock: no readings, so it runs its honest 90 s timer.
+  const clockSource = {
+    async start({ onSample }) {
+      const t0 = performance.now();
+      const id = setInterval(() => onSample({ t: (performance.now() - t0) / 1000, breathingConf: 0 }), 500);
+      return { async stop() { clearInterval(id); } };
+    },
+  };
+
+  async function startPause() {
     st.gate = createGate({ level: st.risk.level, minSeconds: minSeconds(st.risk.level) });
     st.trace = [];
     $("#screen").innerHTML = `
@@ -100,7 +125,7 @@ export function mountApp({ source, replay = false, sessions = null }) {
     $("#btn-decide").addEventListener("click", () => { if (override(st.gate, $("#phrase").value, st.lang)) opened(); else $("#phrase").focus(); });
     $("#h-pause").focus?.();
     try {
-      st.handle = await source.start({
+      st.handle = await (st.consent ? source : clockSource).start({
         session: st.session,
         onSample: (s) => { if (!st.gate) return; update(st.gate, s); if (st.gate.phase === "open") opened(); },
         onTrace: (pts) => { st.trace.push(...pts); if (st.trace.length > 600) st.trace.splice(0, st.trace.length - 600); },
@@ -129,10 +154,10 @@ export function mountApp({ source, replay = false, sessions = null }) {
       }
       const progress = Math.min(v.time, v.phase === "fallback" ? v.timer ?? 0 : v.calm, v.quiet);
       $("#lamp").style.bottom = Math.round(4 + progress * 70) + "%";
-      const msg = v.phase === "learning" ? "learning" : v.talking ? "talking" : v.phase === "fallback" ? "timer_note" : "quiet_ok";
+      const msg = !st.consent ? "no_camera" : v.phase === "learning" ? "learning" : v.talking ? "talking" : v.phase === "fallback" ? "timer_note" : "quiet_ok";
       $("#status").textContent = t(msg);
-      $("#status").className = "status " + (v.talking ? "bad" : "");
-      if (v.talking) say("say_talk");
+      $("#status").className = "status " + (v.talking && st.consent ? "bad" : "");
+      if (v.talking && st.consent) say("say_talk");
       $("#rates").textContent = v.rate == null ? "" :
         `${t("you")}: ${Math.round(v.rate)} · ${t("guide")}: ${Math.round(v.guide)} ${t("per_min")}`;
       drawTrace();

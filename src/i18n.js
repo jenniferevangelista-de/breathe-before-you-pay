@@ -40,6 +40,10 @@ export const T = {
     replay_note: "Repetição de uma sessão de exemplo (números simulados). No app de computador, quem lê é a câmera.",
     pick_session: "Sessão de exemplo",
     s_calms_down: "Lúcia acalma", s_scam_call: "Golpista na linha", s_hangs_up: "Desliga e acalma", s_no_signal: "Câmera não lê",
+    consent_title: "Posso usar a câmera para acompanhar sua respiração?",
+    consent_body: "A câmera lê o ritmo da sua respiração e se alguém está falando com você. Tudo fica neste computador: nenhuma imagem é gravada ou enviada, e a câmera desliga quando a pausa acaba.",
+    consent_yes: "Sim, usar a câmera", consent_no: "Não, só esperar 90 segundos",
+    no_camera: "Sem câmera: esperamos 90 segundos com calma.",
     say_in: "Inspire", say_out: "Solte devagar", say_open: "Pronto. Agora a decisão é sua.", say_talk: "Tem alguém falando com você. Se for pedindo dinheiro, desligue.",
   },
   en: {
@@ -81,6 +85,10 @@ export const T = {
     replay_note: "Replay of a sample session (simulated numbers). In the desktop app, the camera does the reading.",
     pick_session: "Sample session",
     s_calms_down: "Lúcia settles", s_scam_call: "Scammer on the line", s_hangs_up: "Hangs up, settles", s_no_signal: "Camera can't read",
+    consent_title: "May I use the camera to follow your breathing?",
+    consent_body: "The camera reads your breathing pace and whether someone is talking to you. Everything stays on this computer: no image is recorded or sent, and the camera turns off when the pause ends.",
+    consent_yes: "Yes, use the camera", consent_no: "No, just wait 90 seconds",
+    no_camera: "No camera: we wait 90 calm seconds.",
     say_in: "Breathe in", say_out: "Slowly out", say_open: "Done. It's your call now.", say_talk: "Someone is talking to you. If they want money, hang up.",
   },
 };

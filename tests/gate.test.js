@@ -61,3 +61,10 @@ test("the guide breathes in for 40% and out for 60% of each breath", () => {
   assert.equal(guidePhase(4.1, 6).inhale, false);
   assert.ok(Math.abs(guidePhase(2, 6).x - 0.5) < 1e-9);
 });
+
+test("no camera at all: the clock alone opens it after 90 s", () => {
+  const g = createGate({ minSeconds: 30 });
+  for (let t = 0; t <= 95; t += 0.5) update(g, { t, breathingConf: 0 });
+  assert.equal(g.openedBy, "timer");
+  assert.equal(view(g).talking, false);
+});
