@@ -7,6 +7,8 @@ A risky instant payment (a new payee, a big amount, "urgent, don't tell anyone")
 1. 🫁 **Your breathing has settled.** Presage SmartSpectra reads your breathing rate from the camera. The guide starts at *your* pace and slows down from there.
 2. 🤫 **Nobody is talking you through it.** SmartSpectra also sees when you are talking. A "bank manager" on speaker keeps you talking, and talking keeps the payment locked.
 
+🌐 **Try the flow in a browser** (sample sessions, no camera): https://jenniferevangelista-de.github.io/breathe-before-you-pay/
+
 Paying your cleaner, your daughter, the bakery? No pause at all. Only payments that look like a scam script get one.
 
 > **Lúcia, 71, gets a call:** *"Grandma, it's me, I'm in jail. Send R$ 2,500 to my lawyer NOW and don't tell Mom."* She opens her bank app. The payment pauses. While the "lawyer" keeps talking on speaker, the lantern stays on the ground. She hangs up, breathes with the circle for half a minute, and the button that comes back first is **📞 Call Ana (daughter)**.

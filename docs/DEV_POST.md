@@ -27,11 +27,11 @@ Paying the cleaner, the bakery or her daughter? No pause at all. Only payments t
 
 🎥 VIDEO_LINK (2 min: the grandson scam with a scammer on speaker, then hanging up and settling)
 
-🌐 Try the flow in a browser (sample sessions, no camera): WEB_LINK
+🌐 Try the flow in a browser (sample sessions, no camera): https://jenniferevangelista-de.github.io/breathe-before-you-pay/
 
 ## Code
 
-REPO_LINK. Setup is in the README: `npm install`, then `PRESAGE_API_KEY=... npm start`.
+https://github.com/jenniferevangelista-de/breathe-before-you-pay. Setup is in the README: `npm install`, then `PRESAGE_API_KEY=... npm start`.
 
 ## How It Responds to Human Signals
 
@@ -42,9 +42,9 @@ REPO_LINK. Setup is in the README: `npm install`, then `PRESAGE_API_KEY=... npm 
 | **Breathing trace** | Your breath is drawn live next to the guide, so you can see yourself follow it. |
 | **Confidence** | Readings under 50 are ignored. Twenty seconds without a good reading switches to a plain 90-second timer, and the screen says why (light, position). |
 
-The decision lives in [`src/gate.js`](REPO_LINK/blob/main/src/gate.js): about 120 lines with no SDK inside, so it is tested on four sessions (*settles*, *scammer on the line*, *hangs up then settles*, *camera can't read*).
+The decision lives in [`src/gate.js`](https://github.com/jenniferevangelista-de/breathe-before-you-pay/blob/main/src/gate.js): about 120 lines with no SDK inside, so it is tested on four sessions (*settles*, *scammer on the line*, *hangs up then settles*, *camera can't read*).
 
-The SDK side is [`app/renderer/camera.js`](REPO_LINK/blob/main/app/renderer/camera.js). It runs `SmartSpectraSDK` in Electron's renderer with `useMediaStream`, requests breathing, talking and pulse metrics, decodes each `metrics` payload into a plain sample, and feeds the gate.
+The SDK side is [`app/renderer/camera.js`](https://github.com/jenniferevangelista-de/breathe-before-you-pay/blob/main/app/renderer/camera.js). It runs `SmartSpectraSDK` in Electron's renderer with `useMediaStream`, requests breathing, talking and pulse metrics, decodes each `metrics` payload into a plain sample, and feeds the gate.
 
 The same app can also read a recorded video headlessly (`--record`). A GitHub Action runs it with the real SDK and keeps only the numbers.
 
