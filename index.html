@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+<title>Breathe Before You Pay</title>
+<link rel="stylesheet" href="dist/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">🏮</span> <b id="bank"></b> <small id="demo"></small></div>
+  <div class="tools"><button id="btn-voice"></button><button id="btn-lang"></button></div>
+</header>
+<p id="replay-note" class="replay" hidden></p>
+<main id="screen"></main>
+<video id="self" class="self" muted playsinline hidden aria-hidden="true"></video>
+<div id="live" class="sr" aria-live="polite"></div>
+<footer id="privacy" class="foot"></footer>
+<script src="dist/app.js"></script>
+</body>
+</html>
