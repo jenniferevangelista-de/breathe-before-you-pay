@@ -1,0 +1,27 @@
+{
+  "name": "breathe-before-you-pay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Breathe Before You Pay: a risky payment waits until your breathing settles and nobody is talking you through it. Presage SmartSpectra reads breathing and talking from the camera, on your own computer.",
+  "license": "MIT",
+  "author": "Jennifer Evangelista",
+  "type": "module",
+  "main": "app/main.cjs",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron .",
+    "replay": "npm run build && electron . --replay",
+    "web": "node scripts/build.js --web",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "43.2.0",
+    "esbuild": "^0.25.12"
+  }
+}

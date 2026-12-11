@@ -1,0 +1,36 @@
+name: read-video
+# Reads a recorded face video through the real SmartSpectra SDK, inside the real app, and keeps only the numbers.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video path in the repo"
+        default: "video/face.mp4"
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y xvfb libvulkan1 mesa-vulkan-drivers libnss3 libgbm1 libgtk-3-0 libasound2t64 libxss1
+      - name: Install and build
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Read the video
+        env:
+          PRESAGE_API_KEY: ${{ secrets.PRESAGE_API_KEY }}
+        run: |
+          test -n "$PRESAGE_API_KEY" || { echo "The PRESAGE_API_KEY secret is missing"; exit 1; }
+          xvfb-run -a -s "-screen 0 1280x800x24" npx electron . --no-sandbox --record "${{ inputs.video }}" --out sessions/recorded.json
+          node -e "const s=require('./sessions/recorded.json'); console.log(s.samples.length,'samples', s.errors)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recorded-session
+          path: sessions/recorded.json
